@@ -78,7 +78,7 @@ You may notice that you must determine the driving and turning speed of the robo
 
 You may notice that it is incredibly challenging to get the robot to behave predictably in this challenge. Indeed, the robot will drift to the side, not turn as much as you think, and end up in slightly different places each run. This is one of the great challenges of robotics!
 
-> How do we build a system that behaves (somewhat) deterministically when there are countless unpredictable factors working against us in the > real world?
+> How do we build a system that behaves (somewhat) deterministically when there are countless unpredictable factors working against us in the real world?
 
 For this challenge, don't worry too much about being dead accurate every single time, we will gradually explore more robust (and complex) methods to drive our robot predictably throughout this series of challenges.
 
