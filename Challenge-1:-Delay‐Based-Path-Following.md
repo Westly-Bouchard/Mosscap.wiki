@@ -1,4 +1,8 @@
 ## Goal
+The overall goal of this set of challenges will be to develop a system that can map its environment, plan a series of moves towards a goal position, and execute said moves reliably. For now, though, we'll start with the basics of moving from one point to another. Delay based systems are some of the simplest to implement for robotic motion. The basic idea is:
+1. Run some experiments to determine the speed at which your system moves. For our tank drive robot, this might be its top speed when we run both motors at PWM `255`.
+2. Use that information to estimate how long you must run the system to reach a desired state. For example, if we know the top speed of our robot to be 0.4 meters per second, and we wish to move forward 1 meter, we can estimate that we should drive forward for approximately $1/0.4 =2.5$ seconds to achieve this motion.
+
 By the end of this challenge, you will have written a system that can drive our simple tank robot to a pre-programmed series of points along a path.
 
 ## Setup
@@ -31,7 +35,7 @@ Similarly to the Getting Started example, our motors and button are on the follo
 - The right motor is put on pins `21, 20, 21`
 - The button is wired to pin `1`
 
-Additionally, we also now have access to a set of points that we must drive to. Our robot starts at `(0.6,0.75)` (measured from the bottom left corner) and the goal is to drive along the path defined by the series of points provided by `pathPoints`.
+Additionally, we also now have access to a set of points that we must drive to. Our robot starts at `(0.6,0.75)` (measured from the bottom left corner) and the goal is to drive along the path defined by the series of points provided by `pathPoints`. This variable is a 2D array that stores a series of 8 goal positions (or 'waypoints') for the robot to pass through.
 
 ## Some Guidance
 While these challenges are meant to be completed with little guidance, you may want to structure your code something like the following:
