@@ -15,7 +15,7 @@ Motor right(21, 20, 22);
 Encoder leftEncoder(15, 16);
 Encoder rightEncoder(25, 26);
 
-TelemetryPosition pose();
+TelemetryPosition pose;
 
 void setup() {}
 
@@ -204,7 +204,7 @@ Motor right(21, 20, 22);
 Encoder leftEncoder(15, 16);
 Encoder rightEncoder(25, 26);
 
-TelemetryPosition pose();
+TelemetryPosition pose;
 
 const double metersPerCount = 1.673e-4;
 const double trackWidth = 0.20;
