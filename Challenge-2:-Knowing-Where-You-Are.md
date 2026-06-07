@@ -15,7 +15,7 @@ Motor right(21, 20, 22);
 Encoder leftEncoder(15, 16);
 Encoder rightEncoder(25, 26);
 
-TelemetryPosition pose;
+TelemetryPosition pose();
 
 void setup() {}
 
@@ -144,3 +144,122 @@ const double metersPerCount = 1.673e-4;
 // Inside of our `updatePosition()` function
 double leftDistance = leftEncoder.readAndReset() * metersPerCount;
 double rightDistance = rightEncoder.readAndReset() * metersPerCount;
+```
+
+### Distances to Change in Position
+There are many great explanations of how these equations are formulated, see [this Medium article](https://medium.com/@nahmed3536/wheel-odometry-model-for-differential-drive-robotics-91b85a012299) for a great walk through of it all.
+
+In short, the math boils down to these equations:
+
+$$
+\begin{gather*}
+d=\frac{d_L+d_R}{2}\\
+\Delta \theta = \frac{d_R-d_L}{d_{\text{tw}}}\\
+\downarrow\\
+x_{\text{new}}=x_{\text{old}}+d * \cos\bigg(\theta_{\text{old}} + \frac{\Delta \theta}{2}\bigg)\\
+y_{\text{new}}=y_{\text{old}}+d * \sin\bigg(\theta_{\text{old}} + \frac{\Delta \theta}{2}\bigg)\\
+\theta_{\text{new}}=\theta_{\text{old}}+\Delta \theta
+\end{gather*}
+$$
+
+You might notice that we actually need a little bit more information about our robot to do this math.
+Specifically, we need to know what $d_\text{tw}$ is. This is the "trackwidth" and it is the distance
+between our robot's wheels. For our robot, this measurement is 20 centimeters.
+
+Translating this into code is your job. After all, this one has been pretty light on the coding
+requirements.
+
+## Testing
+With all of our functionality implemented, it's time to see if our odometry calculations are
+correct. With the simulator open, you should be able to push the different buttons to make the
+robot move.
+
+You should compare the numbers listed in the `Odometry` section of the telemetry window
+against the `Robot Position` section, to see if your calculations are yielding similar
+numbers.
+
+Note that these numbers won't match exactly, the simulation doesn't think in terms of
+encoder counts, it tracks each wheel's position *exactly*. So, we lose a little bit
+of precision with our math, but it's more than good enough for this application.
+
+A couple more notes:
+- You may notice that the robot doesn't start at $(0, 0)$ in the simulated world. Instead, it starts at $(0.5, 1.0)$. This may make comparison difficult between your estimated position and the actual position. To rectify this, you can set the initial position of the robot in the `setup()` function. See the solution code for details.
+- You may also notice that your calculated theta is way different than the simulator's theta. That's because our math gives results in radians, whereas the simulator reports degrees. You can rectify this
+by converting your values for theta before you set them and after you get them. See the solution code
+for details.
+
+<details>
+
+<summary><h2>Solution</h2></summary>
+
+```cpp
+#include "mosscap/challenge2.h"
+
+#include <Encoder.h>
+#include <Motor.h>
+
+Motor left(11, 10, 12);
+Motor right(21, 20, 22);
+
+Encoder leftEncoder(15, 16);
+Encoder rightEncoder(25, 26);
+
+TelemetryPosition pose();
+
+const double metersPerCount = 1.673e-4;
+const double trackWidth = 0.20;
+
+void updatePosition() {
+    double leftDistance = leftEncoder.readAndReset() * metersPerCount;
+    double rightDistance = rightEncoder.readAndReset() * metersPerCount;
+
+    double d = (leftDistance + rightDistance) / 2.0;
+    double dTheta = (rightDistance - leftDistance) / trackWidth;
+
+    // Convert from degrees to radians
+    double thetaOld = pose.getTheta() * PI / 180.0;
+
+    double xNew = pose.getX() + d * cos(thetaOld + dTheta / 2.0);
+    double yNew = pose.getY() + d * sin(thetaOld + dTheta / 2.0);
+    double thetaNew = thetaOld + dTheta;
+
+    pose.setX(xNew);
+    pose.setY(yNew);
+    
+    // Convert back to degrees
+    pose.setTheta(thetaNew * 180.00 / PI);
+}
+
+void setup() {
+    // Buttons to move the robot around (forward, left, and right)
+    pinMode(1, INPUT);
+    pinMode(2, INPUT);
+    pinMode(3, INPUT);
+
+    // Set initial position
+    pose.setX(0.5);
+    pose.setY(1.0);
+}
+
+void loop() {
+    // Call our function to update our position
+    updatePosition();
+
+    // Movement code
+    if (digitalRead(1)) {
+        left.run(255);
+        right.run(255);
+    } else if (digitalRead(2)) {
+        left.run(-255);
+        right.run(255);
+    } else if (digitalRead(3)) {
+        left.run(255);
+        right.run(-255);
+    } else {
+        left.run(0);
+        right.run(0);
+    }
+}
+```
+
+</details>
