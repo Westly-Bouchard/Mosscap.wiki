@@ -77,7 +77,7 @@ void setup() {
 }
 ```
 
-Now, every time the code `loops()` we can check if the button is pressed. If it is, we should run the motors, if it isn't, then we should stop the motors:
+Now, every time the code `loop()`s we can check if the button is pressed. If it is, we should run the motors. If it isn't, then we should stop the motors:
 ```cpp
 void loop() {
     // If the button is pressed (i.e. digitalRead(1) == true)
