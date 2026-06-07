@@ -104,7 +104,7 @@ distance it travels in 3 seconds? Let's use dimensional analysis:
 
 $$
 \frac{300\text{ meters}}{1\text{ second}} * \frac{3\text{ seconds}}{1}
-\to \frac{300\text{ meters}}{1\ \sout{second}} * \frac{3\ \sout{seconds}}{1}
+\to \frac{300\text{ meters}}{1\ \cancel{\text{second}}} * \frac{3\ \cancel{\text{seconds}}}{1}
 \to 300\text{ meters} * 3 = 900\text{ meters}
 $$
 
@@ -117,8 +117,8 @@ $$
 \frac{\text{counts}}{1} * \frac{\text{wheel rotations}}{\text{count}} * \frac{\text{meters}}
 {\text{wheel rotation}}\\
 \downarrow\\
-\frac{\sout{counts}}{1} * \frac{\sout{wheel rotations}}{\sout{count}} * \frac{\text{meters}}
-{\sout{wheel rotation}}\\
+\frac{\cancel{\text{counts}}}{1} * \frac{\cancel{\text{wheel rotations}}}{\cancel{\text{count}}} * \frac{\text{meters}}
+{\cancel{\text{wheel rotation}}}\\
 \downarrow\\
  \text{meters}
 \end{gather*}
