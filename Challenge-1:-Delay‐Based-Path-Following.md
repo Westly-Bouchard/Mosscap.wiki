@@ -176,12 +176,6 @@ void loop() {
             angleDelta *= -1;
         }
 
-        std::cout << "Current Angle: " << angle << std::endl;
-        std::cout << "Target Angle: " << targetAngle << std::endl;
-        std::cout << "Angle Delta: " << angleDelta << std::endl;
-        std::cout << "Current Position: (" << currentX << ", " << currentY << ")" << std::endl;
-        std::cout << "Target Position: (" << targetX << ", " << targetY << ")" << std::endl;
-
         // Turn the robot
         turnAngle(angleDelta);
 
