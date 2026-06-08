@@ -18,11 +18,9 @@ Challenges (in order of increasing complexity):
 2. :yellow_circle: [Knowing Where You Are (Odometry Basics)](https://github.com/Westly-Bouchard/Mosscap/wiki/Challenge-2:-Knowing-Where-You-Are)
 3. :red_circle: Path Following With A P-Controller
 4. :red_circle: Correcting Cross-Track-Error
-5. :red_circle: Trajectory Planning
-6. :red_circle: A Full Drive-To-Point System
-7. :red_circle: Basics of Mapping
-8. :red_circle: Path Planning
-9. :red_circle: A Complete Sense-Plan-Act System
+5. :red_circle: Basics of Mapping
+6. :red_circle: Path Planning
+7. :red_circle: A Complete Sense-Plan-Act System
 
 ## Advanced Concepts
 
