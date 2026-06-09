@@ -453,7 +453,7 @@ void turnAngle(double angle) {
 }
 
 void setup() {
-    // Buttons to move the robot around (forward, left, and right)
+    // Button setup
     pinMode(1, INPUT);
 
     // Set initial position
