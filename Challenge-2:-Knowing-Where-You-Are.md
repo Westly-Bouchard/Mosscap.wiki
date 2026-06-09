@@ -132,8 +132,8 @@ It would be smart to precompute a conversion factor for this to make calculation
 numbers into our equation, we get:
 
 $$
-\frac{\text{counts}}{1}*\frac{1\text{ wheel rotation}}{1500\text{ counts}}
-*\frac{0.251\text{ meters}}{1\text{ wheel rotation}}=1.673*10^{-4} \text{ meters per count}
+\frac{\text{counts}}{1}*\frac{1\text{ wheel rotation}}{1500\text{ counts}} 
+* \frac{0.251\text{ meters}}{1\text{ wheel rotation}}=1.673 * 10^{-4} \text{ meters per count}
 $$
 
 Now, to convert our encoder counts to distances, our code can just simply be:
