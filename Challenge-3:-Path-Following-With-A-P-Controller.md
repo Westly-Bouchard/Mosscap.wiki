@@ -281,6 +281,7 @@ Give it a try!
 To test your code against the provided path, we can use the same pattern as
 in Challenge 1:
 ```cpp
+
 void loop() {
 
     // Wait for user to press the button
@@ -306,14 +307,19 @@ void loop() {
         // Convert to degrees
         double targetAngle = atan2(targetY - currentY, targetX - currentX) / PI * 180.0;
 
+        // Always measure target angle positively from x+
+        if (targetAngle < 0) targetAngle += 360.0;
+
         double angleDelta = targetAngle - pose.getTheta();
 
         // Ensure that we don't turn more than we need to (turn 90 to the left instead of 270 to the right)
         if (abs(angleDelta) > 180.0) {
-            if (angleDelta > 0) {
-                angleDelta -= 180.0;
-            } else {
-                angleDelta += 180.0;
+            while (abs(angleDelta) > 180.0) {
+                if (angleDelta > 0) {
+                    angleDelta -= 180.0;
+                } else {
+                    angleDelta += 180.0;
+                }
             }
 
             angleDelta *= -1;
@@ -321,9 +327,6 @@ void loop() {
 
         // Turn the robot
         turnAngle(angleDelta);
-
-        // Update our current angle for the next iteration of the loop
-        angle = targetAngle;
 
         // Calculate distance to drive
         double dist = sqrt(pow(targetX - currentX, 2) + pow(targetY - currentY, 2));
