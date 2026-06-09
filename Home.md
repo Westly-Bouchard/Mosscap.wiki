@@ -16,11 +16,10 @@ Challenges (in order of increasing complexity):
 
 1. :yellow_circle: [Delay-Based Path Following](https://github.com/Westly-Bouchard/Mosscap/wiki/Challenge-1:-Delay%E2%80%90Based-Path-Following)
 2. :yellow_circle: [Knowing Where You Are (Odometry Basics)](https://github.com/Westly-Bouchard/Mosscap/wiki/Challenge-2:-Knowing-Where-You-Are)
-3. :red_circle: Path Following With A P-Controller
-4. :red_circle: Correcting Cross-Track-Error
-5. :red_circle: Basics of Mapping
-6. :red_circle: Path Planning
-7. :red_circle: A Complete Sense-Plan-Act System
+3. :yellow_circle: [Path Following With A P-Controller](https://github.com/Westly-Bouchard/Mosscap/wiki/Challenge-3:-Path-Following-With-A-P-Controller)
+4. :red_circle: Basics of Mapping
+5. :red_circle: Path Planning
+6. :red_circle: A Complete Sense-Plan-Act System
 
 ## Advanced Concepts
 
